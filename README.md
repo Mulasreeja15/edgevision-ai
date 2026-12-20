@@ -1,6 +1,14 @@
-# EdgeVision AI — Steel Defect Detection with Vision Transformers & YOLO
+# EdgeVision
 
-**Can a smaller inspection model preserve classification accuracy, and what happens when lighting changes?** EdgeVision compares two CPU models, measures input drift and separates image classification from defect localization.
+Inspect a steel surface, locate defects and see which boxes survive a higher confidence threshold. These examples use YOLO11n on NEU-DET test images.
+
+## Screenshots
+
+<img width="32%" alt="Test images" src="screen0.jpg"> <img width="32%" alt="Detected inclusions" src="screen1.jpg"> <img width="32%" alt="Confidence filter" src="screen2.jpg"> 
+
+Test images · Detected inclusions · Confidence filter
+
+Download [explore.html](explore.html) and open it in a browser to explore these saved results offline.
 
 ## Inspect a steel video on CPU
 
@@ -33,7 +41,6 @@ On the same 270 held-out NEU-DET images, **box mAP50 rose from 17.7% to 58.9%**.
 
 Patches were easiest (86.9% AP50). Crazing was hardest (22.7%). A blank result cannot certify a part as defect-free. See [per-class scores](steel/transfer.json) and [validation history](steel/validation.csv).
 
-![Numbered YOLO detections with adjustable minimum score](docs/review.png)
 
 The detector takes square JPEG or PNG images. To enable it in a fresh checkout, complete the steel data preparation below, then run these commands from the steel directory in a clean training folder. The export checks the output against PyTorch on a seeded input before writing runtime/detector.onnx. The private demo bundle already includes this file.
 
@@ -49,9 +56,7 @@ Upload a cropped steel image to run the compact ONNX classifier. The preview use
     python setup_browser.py
     python -m http.server 8000 --bind 127.0.0.1
 
-![Live demo](docs/live.png)
 
-![Steel inspection explorer with Grad-CAM and per-class errors](docs/benchmark.png)
 
 ## Steel inspection results
 

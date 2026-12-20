@@ -1,6 +1,15 @@
-# EdgeVision AI
+# EdgeVision AI — Steel Defect Detection with Vision Transformers & YOLO
 
 **Can a smaller inspection model preserve classification accuracy, and what happens when lighting changes?** EdgeVision compares two CPU models, measures input drift and separates image classification from defect localization.
+
+## Live browser demo
+
+Upload a cropped steel image to run the compact ONNX classifier. The preview uses browser resizing and grayscale conversion. It always assigns a defect category. Inputs stay on the device. From the repository root, run the following with Python 3 and open http://localhost:8000. The setup script downloads hash-verified model and runtime files.
+
+    python setup_browser.py
+    python -m http.server 8000 --bind 127.0.0.1
+
+![Live demo](docs/live.png)
 
 ![Steel inspection explorer with Grad-CAM and per-class errors](docs/benchmark.png)
 

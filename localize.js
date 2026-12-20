@@ -46,6 +46,29 @@ const paint=()=>{
  status.textContent=boxes.length?boxes.map((b,i)=>(i+1)+'. '+b.label+' · '+Math.round(100*b.score)+'%').join('   /   '):'No boxes above this threshold. This does not confirm a defect-free surface.'
 }
 el('minScore').oninput=paint
+const samples = document.querySelectorAll('[data-photo]')
+samples.forEach(button => {
+ button.onclick = async () => {
+  const input = el('boxFile')
+  if (input.disabled) return
+  samples.forEach(b => b.disabled = true)
+  input.disabled = true
+  try {
+   const name = button.dataset.photo + '.jpg'
+   const response = await fetch('docs/' + name)
+   if (!response.ok) throw Error('Sample unavailable')
+   const files = new DataTransfer()
+   files.items.add(new File([await response.blob()],name,{type:'image/jpeg'}))
+   input.files = files.files
+   await input.onchange({target:input})
+  } catch {
+   status.textContent = 'Could not load sample. Serve the demo over HTTP or choose a local image.'
+  } finally {
+   input.disabled = false
+   samples.forEach(b => b.disabled = false)
+  }
+ }
+})
 el('boxFile').onchange=async event=>{
  const file=event.target.files[0]
  if(!file)return

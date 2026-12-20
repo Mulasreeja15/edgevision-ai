@@ -1,8 +1,21 @@
 # EdgeVision
 
-Inspect a steel surface, locate defects and see which boxes survive a higher confidence threshold. These examples use YOLO11n on NEU-DET test images.
+Can a detector trained on steel inspection images spot scratches in an ordinary photograph?
+
+| Scratched metal | Brushed metal |
+| --- | --- |
+| ![Fine intersecting scratches](docs/scratch.jpg) | ![Light across brushed metal](docs/brush.jpg) |
+| No boxes at 25% confidence | Pitted surface 74% · Patches 64% |
+
+YOLO11n missed the visible scratches on the left. On the right it flagged two regions, but the photo has no verified defect labels. These two examples show why a reviewer needs to see the original surface alongside the predictions.
+
+Try either photo in **Locate defects** below the classifier in the [browser demo](#live-browser-demo). Move the confidence slider to see which boxes remain.
+
+<sub>Photos cropped and resized from Wikimedia Commons. [Scratched metal](https://commons.wikimedia.org/wiki/File:Free_scratched_metal_texture_for_layers_%282979575770%29.jpg) by Pink Sherbet Photography, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [Brushed metal](https://commons.wikimedia.org/wiki/File:Brushed_metal.jpg) by Gordeonbleu, public domain.</sub>
 
 ## Screenshots
+
+The gallery below uses NEU-DET test images.
 
 <img width="32%" alt="Test images" src="screen0.jpg"> <img width="32%" alt="Detected inclusions" src="screen1.jpg"> <img width="32%" alt="Confidence filter" src="screen2.jpg"> 
 

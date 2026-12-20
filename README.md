@@ -2,6 +2,26 @@
 
 **Can a smaller inspection model preserve classification accuracy, and what happens when lighting changes?** EdgeVision compares two CPU models, measures input drift and separates image classification from defect localization.
 
+## Inspect a steel video on CPU
+
+[Video runner](steel/stream.py) writes an annotated MP4 and a JSON record of every frame, normalized boxes, scores and median and p95 inference times. Run from steel after exporting the detector below. Replace sample.mp4 with camera for webcam input. Only the centered square is inspected. Each frame is independent.
+
+    python stream.py sample.mp4 --frames 300 --output inspection
+    python stream.py benchmark
+
+A 30-frame MP4 assembled from NEU-DET images took 6.8 ms median and 8.9 ms p95 per frame for detection on one local CPU thread, excluding video I/O. Camera capture and factory footage remain untested.
+
+### Should we flip each image for a second pass?
+
+I evaluated 32 combinations on 270 validation images, then compared the highest validation F1 with the original setting on 270 test images. Box matching uses one-to-one, same-class IoU ≥ 0.50. [Complete sweep](steel/operating.json)
+
+| Test configuration | True positives | False positives | Missed boxes | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Single pass at 0.25 | 354 | 121 | 250 | 0.6562 |
+| Two passes with horizontal flip at 0.30 | 351 | 145 | 253 | 0.6382 |
+
+The single pass stays enabled. F1 measures one operating point and differs from mAP50. Future tuning needs fresh evaluation data.
+
 ## Where is the defect?
 
 On the same 270 held-out NEU-DET images, **box mAP50 rose from 17.7% to 58.9%**. Several training settings changed together, so the gain cannot be assigned to pretraining alone.

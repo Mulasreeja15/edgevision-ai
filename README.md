@@ -1,30 +1,64 @@
 # EdgeVision AI
 
-EdgeVision flags scratches and pits on simulated metal surfaces. Inspectors can adjust the detection threshold and see how many defects they catch and how many false alarms they generate.
+**Can a smaller inspection model preserve classification accuracy, and what happens when lighting changes?** EdgeVision compares two CPU models, measures input drift and separates image classification from defect localization.
 
-## Inspection example
+![Steel inspection explorer with Grad-CAM and per-class errors](docs/benchmark.png)
 
-![EdgeVision inspection dashboard showing Sheet A at a 70% threshold](docs/inspection.png)
+## Steel inspection results
 
-| Sheet A · Original simulation | Same sheet · Detections enabled |
-| --- | --- |
-| ![Simulated metal surface before highlighting](docs/before.png) | ![Two scratch tiles outlined in lavender and one pit tile outlined in gold](docs/after.png) |
+The convolutional-stem Vision Transformer classified **260 of 270 held-out NEU-DET images correctly (96.3%)** across six defect classes. The data contains defect images, so this test measures defect type, not clean-part rejection.
 
-### Test results at a 70% threshold
+| CPU model | File size | Correct | Median inference | 95th percentile |
+| --- | ---: | ---: | ---: | ---: |
+| ONNX float | 411,795 bytes | 260/270 | 0.324 ms | 0.471 ms |
+| ONNX dynamic INT8 projections | 237,240 bytes | 260/270 | 0.283 ms | 0.375 ms |
 
-Across **600 synthetic test tiles**, the model flagged 350 of 400 defective tiles and missed 50. It flagged none of the 200 clean tiles.
+One CPU thread, batch size one, 20 warmups and 270 timed inferences per model. Timings exclude preprocessing. The compact model is 42.4% smaller. These are local CPU measurements.
 
-| Precision | Recall | F1 |
-| ---: | ---: | ---: |
-| 100.0% | 87.5% | 0.933 |
+- **Localization.** A separate YOLO11n baseline trained from scratch for six epochs at 96 px reached 0.177 mAP50 and 0.065 mAP50–95. This is a preliminary box detector. Strong classification accuracy does not imply precise localization.
+- **Drift.** Brightness PSI increased from 0.063 to 1.130 when test intensity was increased by 0.15 on a 0–1 scale. The monitor uses training quantiles and reports input changes independently of labels.
+- **Interpretability.** Grad-CAM uses the convolutional stem of the selected ViT checkpoint. The maps show class evidence for correctly classified samples, not predicted boxes.
 
-These metrics count either defect type as a detection. The confusion matrix below shows the three-class predictions before thresholding.
+| Crazing | Inclusion | Patches |
+| --- | --- | --- |
+| ![Crazing](maps/crazing.png) | ![Inclusion](maps/inclusion.png) | ![Patches](maps/patches.png) |
+| Pitted surface | Rolled-in scale | Scratches |
+| ![Pitting](maps/pitted_surface.png) | ![Scale](maps/rolled-in_scale.png) | ![Scratches](maps/scratches.png) |
 
-![Confusion matrix with actual classes in rows and predicted classes in columns](docs/evaluation.png)
+[Classification matrix](steel/classification.json) · [YOLO evaluation](steel/detection.json) · [ONNX timings](steel/benchmark.json) · [Compact model](steel/compact.onnx)
 
-[View the evaluation data as JSON](docs/evaluation.json)
+## Score your own batch
 
-## Model performance
+Use a fresh Python 3.12 environment for the steel pipeline. Provide a folder of cropped steel images. The CLI runs the included model and emits predictions and batch brightness PSI.
+
+```sh
+cd steel
+python -m pip install -r requirements.txt
+python inspect_batch.py /path/to/images
+```
+
+## Reproduce the training run
+
+Use the [NEU-DET mirror](https://github.com/siddhartamukherjee/NEU-DET-Steel-Surface-Defect-Detection) master ZIP. The dataset is excluded from this repository. The reference archive SHA-256 is `02d5ceccc3b68d093a62851b30b6bfa61b7854c670d0195f8db863dfe7360e91`.
+
+The converter reads JPEG and XML pairs, filters pixel duplicates and invalid boxes, then creates a seeded image split of 1,259 training, 270 validation and 270 test images. This split does not establish generalization to a new factory.
+
+Run from the steel directory, starting with an empty data directory. The ViT trains for 16 epochs and selects the checkpoint by validation accuracy. The separate detector uses [Ultralytics](https://github.com/ultralytics/ultralytics) under its own licensing terms.
+
+```sh
+python prepare.py /path/to/archive.zip
+python classify.py
+python profile_data.py
+python optimize.py
+python test_steel.py
+python detect.py
+```
+
+## Browser simulator
+
+The interactive threshold demo below uses a separate logistic regression model and simulated surfaces. The real-image benchmark above is available as a recorded class explorer in `index.html`.
+
+### Synthetic tile accuracy
 
 The classifier correctly identified **560 of 600 held-out synthetic tiles (93.3%)** across three classes.
 

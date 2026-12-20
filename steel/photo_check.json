@@ -1,0 +1,92 @@
+{
+  "reference": {
+    "scratch": [],
+    "brush": [
+      {
+        "label": "pitted_surface",
+        "score": 0.7418,
+        "xyxy": [
+          0,
+          5,
+          480,
+          480
+        ]
+      },
+      {
+        "label": "patches",
+        "score": 0.6361,
+        "xyxy": [
+          377,
+          0,
+          480,
+          134
+        ]
+      },
+      {
+        "label": "pitted_surface",
+        "score": 0.3294,
+        "xyxy": [
+          0,
+          143,
+          468,
+          480
+        ]
+      }
+    ]
+  },
+  "nano": {
+    "scratch": [],
+    "brush": []
+  },
+  "small": {
+    "scratch": [
+      {
+        "label": "rolled-in_scale",
+        "score": 0.2766,
+        "xyxy": [
+          332,
+          128,
+          460,
+          202
+        ]
+      },
+      {
+        "label": "rolled-in_scale",
+        "score": 0.2604,
+        "xyxy": [
+          244,
+          0,
+          468,
+          67
+        ]
+      }
+    ],
+    "brush": [
+      {
+        "label": "patches",
+        "score": 0.3563,
+        "xyxy": [
+          395,
+          1,
+          480,
+          106
+        ]
+      }
+    ]
+  },
+  "plain": {
+    "scratch": [],
+    "brush": [
+      {
+        "label": "pitted_surface",
+        "score": 0.3096,
+        "xyxy": [
+          6,
+          2,
+          195,
+          472
+        ]
+      }
+    ]
+  }
+}

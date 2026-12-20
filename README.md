@@ -23,6 +23,10 @@ Test images · Detected inclusions · Confidence filter
 
 Download [explore.html](explore.html) and open it in a browser to explore these saved results offline.
 
+## Which detector would you ship?
+
+YOLO11s led the three-epoch pilot at 53.0% mAP50. [Compare speed, memory, augmentation and four input resolutions](steel/EXPERIMENTS.md) or [explore the results in a notebook](steel/detector_lab.ipynb).
+
 ## Inspect a steel video on CPU
 
 [Video runner](steel/stream.py) writes an annotated MP4 and a JSON record of every frame, normalized boxes, scores and median and p95 inference times. Run from steel after exporting the detector below. Replace sample.mp4 with camera for webcam input. Only the centered square is inspected. Each frame is independent.

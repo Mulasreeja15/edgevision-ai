@@ -32,3 +32,5 @@ table{width:100%;font-size:14px;text-align:center;border-collapse:collapse}td,th
 #steelPreview{width:112px;height:112px;margin:0;border-radius:9px;image-rendering:pixelated}
 #steelPreview[hidden]{display:none}
 .lab .sim{border-top:1px solid var(--line);padding-top:16px;margin-bottom:16px}
+
+#locations{width:100%;max-width:420px;margin:12px auto;border-radius:9px} .livebox [hidden]{display:none!important}.livebox button{max-width:100%;white-space:normal}.livebox button:disabled{opacity:.62}

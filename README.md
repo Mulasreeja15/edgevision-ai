@@ -2,6 +2,26 @@
 
 **Can a smaller inspection model preserve classification accuracy, and what happens when lighting changes?** EdgeVision compares two CPU models, measures input drift and separates image classification from defect localization.
 
+## Where is the defect?
+
+On the same 270 held-out NEU-DET images, **box mAP50 rose from 17.7% to 58.9%**. Several training settings changed together, so the gain cannot be assigned to pretraining alone.
+
+| YOLO11n training | mAP50 | mAP50–95 | Recall |
+| --- | ---: | ---: | ---: |
+| From scratch · 96 px · 6 epochs | 17.7% | 6.5% | 23.4% |
+| Pretrained · 160 px · 9 epochs | 58.9% | 30.6% | 54.0% |
+
+Patches were easiest (86.9% AP50). Crazing was hardest (22.7%). A blank result cannot certify a part as defect-free. See [per-class scores](steel/transfer.json) and [validation history](steel/validation.csv).
+
+![Numbered YOLO detections with adjustable minimum score](docs/review.png)
+
+The detector takes square JPEG or PNG images. To enable it in a fresh checkout, complete the steel data preparation below, then run these commands from the steel directory in a clean training folder. The export checks the output against PyTorch on a seeded input before writing runtime/detector.onnx. The private demo bundle already includes this file.
+
+    python transfer.py
+    python export_detector.py runs/transfer/weights/best.pt
+
+Training starts from [Ultralytics YOLO11n](https://github.com/ultralytics/ultralytics) under AGPL-3.0. The download is checked against a pinned SHA-256 digest.
+
 ## Live browser demo
 
 Upload a cropped steel image to run the compact ONNX classifier. The preview uses browser resizing and grayscale conversion. It always assigns a defect category. Inputs stay on the device. From the repository root, run the following with Python 3 and open http://localhost:8000. The setup script downloads hash-verified model and runtime files.

@@ -1,4 +1,4 @@
-# EdgeVision
+# Industrial Defect Detection & Edge AI Optimization
 
 Can a detector trained on steel inspection images spot scratches in an ordinary photograph?
 

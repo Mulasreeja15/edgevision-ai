@@ -1,5 +1,7 @@
 # Industrial Defect Detection & Edge AI Optimization
 
+[Try EdgeVision live](https://sreeja-ml-demos.lustroustrout2049.chatgpt.site/) · Inspect a sample or your own square photo in the browser.
+
 Can a detector trained on steel inspection images spot scratches in an ordinary photograph?
 
 | Scratched metal | Brushed metal |

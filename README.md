@@ -1,24 +1,30 @@
 # EdgeVision AI
 
-Open index.html in a browser. All data and calculations stay on your device. Run the logic tests with `node test.cjs` from this directory.
+EdgeVision flags scratches and pits on simulated metal surfaces. Inspectors can adjust the detection threshold and see how many defects they catch and how many false alarms they generate.
 
-Inspect three generated metal sheets. The browser extracts four features from each 24 by 24 tile and applies a trained logistic regression classifier. Adjust the score cutoff to filter predicted defects. The table uses all predictions before filtering.
+## Model performance
 
-## Retrain
+The classifier correctly identified **560 of 600 held-out synthetic tiles (93.3%)** across three classes.
 
-In a Python virtual environment, run `python -m pip install -r requirements.txt` and `python train.py`. Reload the page after training. The script regenerates model.js with the classifier and simulated samples.
+| Class | Correct predictions | Test tiles |
+| --- | ---: | ---: |
+| Clean | 198 | 200 |
+| Scratch | 179 | 200 |
+| Pit | 183 | 200 |
 
-## Evaluation
+The browser extracts four features from each 24 × 24 tile and runs logistic regression locally. Training used 2,400 synthetic tiles. A separate set of 450 validation tiles determined the threshold with the highest F1 score.
 
-560 of 600 held-out synthetic tiles classified correctly. The same simulator produced training and test tiles. This measures neither factory accuracy nor Jetson performance.
+## Try an inspection
 
-Related work: [Anomalib](https://github.com/open-edge-platform/anomalib) and [steel inspection](https://github.com/BelAnas/vision-defect-detection).
+Open `index.html`, choose a surface and adjust the minimum score. The slider measures whether the model flags a defect of either type. The confusion matrix shows all three classes before filtering.
 
-## Adapted components
+## Reproduce the results
 
-Threshold scoring uses 450 validation tiles for selection, then reports binary defect review metrics on the test set. A wrong defect subtype still counts as a detected defect. Ties favor the lowest cutoff.
+Run `node test.cjs` to check the included model. To retrain, run these commands in a Python virtual environment and reload the page.
 
-Adapted from https://github.com/BelAnas/vision-defect-detection/blob/79461c6c2af81e061e83b015fbc015258ac22c8a/defects/metrics.py
-Scoring was adapted for binary tile review instead of box overlap.
+```sh
+python -m pip install -r requirements.txt
+python train.py
+```
 
-See EdgeVision-NOTICE.txt for the original MIT terms.
+[Third-party notices](EdgeVision-NOTICE.txt)

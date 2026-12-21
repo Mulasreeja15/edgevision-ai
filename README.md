@@ -1,21 +1,19 @@
-# Industrial Defect Detection & Edge AI Optimization
+# EdgeVision · Steel inspection beyond the test set
 
-[Try EdgeVision live](https://sreeja-ml-demos.lustroustrout2049.chatgpt.site/) · Inspect a sample or your own square photo in the browser.
-
-Can a detector trained on steel inspection images spot scratches in an ordinary photograph?
+At 25% confidence, YOLO11n drew two boxes on the brushed metal and none on the visibly scratched sheet. Which surface would you send back for a second look?
 
 | Scratched metal | Brushed metal |
 | --- | --- |
 | ![Fine intersecting scratches](docs/scratch.jpg) | ![Light across brushed metal](docs/brush.jpg) |
 | No boxes at 25% confidence | Pitted surface 74% · Patches 64% |
 
-YOLO11n missed the visible scratches on the left. On the right it flagged two regions, but the photo has no verified defect labels. These two examples show why a reviewer needs to see the original surface alongside the predictions.
+The scratches on the left are easy to see, even though the detector missed them. The brushed sheet has no verified defect labels, so the two detections on the right are still open questions.
 
-Try either photo in **Locate defects** below the classifier in the [browser demo](#live-browser-demo). Move the confidence slider to see which boxes remain.
+[Open EdgeVision](https://sreeja-ml-demos.lustroustrout2049.chatgpt.site/) and scroll to **Locate defects**. Try both photos, then move the confidence slider and watch which predictions survive. Keep the original image in view during inspection.
 
 <sub>Photos cropped and resized from Wikimedia Commons. [Scratched metal](https://commons.wikimedia.org/wiki/File:Free_scratched_metal_texture_for_layers_%282979575770%29.jpg) by Pink Sherbet Photography, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [Brushed metal](https://commons.wikimedia.org/wiki/File:Brushed_metal.jpg) by Gordeonbleu, public domain.</sub>
 
-## Screenshots
+## Inside the NEU-DET test set
 
 The gallery below uses NEU-DET test images.
 
@@ -25,7 +23,7 @@ Test images · Detected inclusions · Confidence filter
 
 Download [explore.html](explore.html) and open it in a browser to explore these saved results offline.
 
-## Which detector would you ship?
+## Choosing a detector for a CPU
 
 YOLO11s led the three-epoch pilot at 53.0% mAP50. [Compare speed, memory, augmentation and four input resolutions](steel/EXPERIMENTS.md) or [explore the results in a notebook](steel/detector_lab.ipynb).
 
@@ -38,16 +36,16 @@ YOLO11s led the three-epoch pilot at 53.0% mAP50. [Compare speed, memory, augmen
 
 A 30-frame MP4 assembled from NEU-DET images took 6.8 ms median and 8.9 ms p95 per frame for detection on one local CPU thread, excluding video I/O. Camera capture and factory footage remain untested.
 
-### Should we flip each image for a second pass?
+### Why the second pass stayed off
 
-I evaluated 32 combinations on 270 validation images, then compared the highest validation F1 with the original setting on 270 test images. Box matching uses one-to-one, same-class IoU ≥ 0.50. [Complete sweep](steel/operating.json)
+Of 32 settings tried on 270 validation images, a two-pass configuration scored highest on F1. Here’s how it compared with the original on 270 separate test images. Box matching uses one-to-one, same-class IoU ≥ 0.50. [Complete sweep](steel/operating.json)
 
 | Test configuration | True positives | False positives | Missed boxes | F1 |
 | --- | ---: | ---: | ---: | ---: |
 | Single pass at 0.25 | 354 | 121 | 250 | 0.6562 |
 | Two passes with horizontal flip at 0.30 | 351 | 145 | 253 | 0.6382 |
 
-The single pass stays enabled. F1 measures one operating point and differs from mAP50. Future tuning needs fresh evaluation data.
+The extra pass produced 24 more false alarms and missed three more boxes. EdgeVision keeps the single pass. F1 measures one operating point and differs from mAP50. Future tuning needs fresh evaluation data.
 
 ## Where is the defect?
 

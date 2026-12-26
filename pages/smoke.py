@@ -24,6 +24,9 @@ with TemporaryDirectory() as root:
             assert page.request.get(base + "/edgevision-ai/runtime/compact.onnx").ok
             assert page.request.get(base + "/edgevision-ai/docs/scratch.jpg").ok
             assert page.request.get(base + "/edgevision-ai/runtime/ort-wasm-simd-threaded.wasm").ok
+            page.locator("#steelImage").set_input_files("public/docs/scratch.jpg")
+            page.locator("#steelResult progress").first.wait_for(timeout=120000)
+            assert page.locator("#steelResult progress").count() == 3
             assert not errors and not missing, (errors, missing)
             browser.close()
     finally:

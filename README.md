@@ -8,7 +8,7 @@ colorTo: gray
 
 # EdgeVision · Steel inspection beyond the test set
 
-At 25% confidence, YOLO11n drew two boxes on the brushed metal and none on the visibly scratched sheet. Which surface would you send back for a second look?
+I built EdgeVision to find out whether a model could help me inspect steel surfaces and spot defects I might miss. At 25% confidence, YOLO11n drew two boxes on the brushed metal and none on the visibly scratched sheet. That made me ask which surface I would send back for a second look.
 
 | Scratched metal | Brushed metal |
 | --- | --- |

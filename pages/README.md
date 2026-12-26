@@ -1,0 +1,6 @@
+## GitHub Pages
+After reviewing and merging this PR yourself, open Settings → Pages → Build and deployment → Source → GitHub Actions. Under Actions, run “Build and publish static demo” from main if it did not run automatically. The PR workflow builds and tests the subpath without deploying. No API keys or hosted backend are required.
+
+URL: https://mulasreeja15.github.io/edgevision-ai/
+
+Run locally: `python setup_browser.py`, then `python -m http.server 8000` from the repository root. Open http://127.0.0.1:8000/ in your browser. The compact classifier, simulator and recorded studies are included. Live YOLO localization is optional until the trusted exported weights are provided; the original model is absent from Git. Using the README's existing training/export instructions, export the checkpoint to runtime/detector.onnx, then copy the verified file to pages/models/detector.onnx and commit it on a review branch (subject to model/data redistribution rights). Never substitute random weights or upload private images. The Pages build copies it into runtime only if present.

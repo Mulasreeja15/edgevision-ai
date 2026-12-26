@@ -1,6 +1,14 @@
+---
+title: EdgeVision
+sdk: docker
+app_port: 7860
+colorFrom: purple
+colorTo: gray
+---
+
 # EdgeVision · Steel inspection beyond the test set
 
-At 25% confidence, YOLO11n drew two boxes on the brushed metal and none on the visibly scratched sheet. Which surface would you send back for a second look?
+I built EdgeVision to find out whether a model could help me inspect steel surfaces and spot defects I might miss. At 25% confidence, YOLO11n drew two boxes on the brushed metal and none on the visibly scratched sheet. That made me ask which surface I would send back for a second look.
 
 | Scratched metal | Brushed metal |
 | --- | --- |
@@ -9,7 +17,7 @@ At 25% confidence, YOLO11n drew two boxes on the brushed metal and none on the v
 
 The scratches on the left are easy to see, even though the detector missed them. The brushed sheet has no verified defect labels, so the two detections on the right are still open questions.
 
-[Open EdgeVision](https://sreeja-ml-demos.lustroustrout2049.chatgpt.site/) and scroll to **Locate defects**. Try both photos, then move the confidence slider and watch which predictions survive. Keep the original image in view during inspection.
+[Open EdgeVision](https://mulasreeja15.github.io/edgevision-ai/) and scroll to **Locate defects**. Try both photos, then move the confidence slider and watch which predictions survive. Keep the original image in view during inspection.
 
 <sub>Photos cropped and resized from Wikimedia Commons. [Scratched metal](https://commons.wikimedia.org/wiki/File:Free_scratched_metal_texture_for_layers_%282979575770%29.jpg) by Pink Sherbet Photography, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [Brushed metal](https://commons.wikimedia.org/wiki/File:Brushed_metal.jpg) by Gordeonbleu, public domain.</sub>
 
@@ -155,3 +163,12 @@ python train.py
 ```
 
 [Third-party notices](EdgeVision-NOTICE.txt)
+
+
+## Hugging Face Spaces (prepared, not deployed)
+
+Use a Docker Space, CPU Basic. Copy this branch into the Space repository (not Git metadata). Copy spaces/Dockerfile to Dockerfile at the Space root; existing local Docker workflows remain unchanged. No API keys required. Never upload .env, credentials, private datasets or untrusted artifacts.
+
+Local check: `docker build -f spaces/Dockerfile -t demo-space .` then `docker run --rm -p 7860:7860 demo-space`. Open http://localhost:7860/. Test before updating the portfolio link. Evaluation results are not production measurements.
+
+Build downloads checksum-verified ONNX assets using setup_browser.py. Test classification and recorded gallery. YOLO localization requires runtime/detector.onnx, absent from Git; reproduce/export the trusted detector using the existing steel instructions and upload that file to the Space before claiming full parity. Without it the UI reports detector unavailable.

@@ -1,3 +1,11 @@
+---
+title: EdgeVision
+sdk: docker
+app_port: 7860
+colorFrom: purple
+colorTo: gray
+---
+
 # EdgeVision · Steel inspection beyond the test set
 
 At 25% confidence, YOLO11n drew two boxes on the brushed metal and none on the visibly scratched sheet. Which surface would you send back for a second look?
@@ -155,3 +163,12 @@ python train.py
 ```
 
 [Third-party notices](EdgeVision-NOTICE.txt)
+
+
+## Hugging Face Spaces (prepared, not deployed)
+
+Use a Docker Space, CPU Basic. Copy this branch into the Space repository (not Git metadata). Copy spaces/Dockerfile to Dockerfile at the Space root; existing local Docker workflows remain unchanged. No API keys required. Never upload .env, credentials, private datasets or untrusted artifacts.
+
+Local check: `docker build -f spaces/Dockerfile -t demo-space .` then `docker run --rm -p 7860:7860 demo-space`. Open http://localhost:7860/. Test before updating the portfolio link. Evaluation results are not production measurements.
+
+Build downloads checksum-verified ONNX assets using setup_browser.py. Test classification and recorded gallery. YOLO localization requires runtime/detector.onnx, absent from Git; reproduce/export the trusted detector using the existing steel instructions and upload that file to the Space before claiming full parity. Without it the UI reports detector unavailable.

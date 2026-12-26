@@ -17,7 +17,7 @@ At 25% confidence, YOLO11n drew two boxes on the brushed metal and none on the v
 
 The scratches on the left are easy to see, even though the detector missed them. The brushed sheet has no verified defect labels, so the two detections on the right are still open questions.
 
-[Open EdgeVision](https://sreeja-ml-demos.lustroustrout2049.chatgpt.site/) and scroll to **Locate defects**. Try both photos, then move the confidence slider and watch which predictions survive. Keep the original image in view during inspection.
+[Open EdgeVision](https://mulasreeja15.github.io/edgevision-ai/) and scroll to **Locate defects**. Try both photos, then move the confidence slider and watch which predictions survive. Keep the original image in view during inspection.
 
 <sub>Photos cropped and resized from Wikimedia Commons. [Scratched metal](https://commons.wikimedia.org/wiki/File:Free_scratched_metal_texture_for_layers_%282979575770%29.jpg) by Pink Sherbet Photography, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [Brushed metal](https://commons.wikimedia.org/wiki/File:Brushed_metal.jpg) by Gordeonbleu, public domain.</sub>
 
